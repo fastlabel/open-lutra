@@ -24,7 +24,7 @@
 | Docker Compose | 2.0+ | Multi-container management |
 | Node.js | 22.x | Frontend development (local lint/type-check) |
 | pnpm | 11.x | Frontend package manager (also available via Node.js Corepack) |
-| Python | 3.10+ | Backend development (local lint) |
+| Python | 3.10 / 3.12 | Backend development (local lint); uv installs the pinned version automatically |
 | uv | latest | Python package manager |
 
 > **A local ROS2 install is not required.** ROS2 runs inside a Docker container, so there is no need to install ROS2 on a developer's machine.
@@ -49,7 +49,7 @@ make setup
 ```
 
 This command performs the following:
-- Installs Python dependencies (`uv sync --extra dev`)
+- Installs Python dependencies (`uv sync --extra dev`) into `backend/.venv`, using the Python version pinned in `backend/.python-version` (3.12, matching the Jazzy image; uv downloads it if needed). Set `UV_PYTHON` to override it, as CI does to test 3.10.
 - Installs frontend dependencies (`cd frontend && pnpm install`)
 - Copies `.env.example` → `.env` (only if it does not already exist)
 
