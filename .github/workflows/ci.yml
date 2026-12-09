@@ -110,7 +110,6 @@ jobs:
           enable-cache: true
 
       - name: Install Terraform
-        # HashiCorp の CI 侵害 (HCSEC-2026-64) を受け、タグではなく侵害前のコミット SHA と Terraform のバージョンを固定する
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
           terraform_version: 1.16.5
