@@ -12,5 +12,13 @@
     "minimumReleaseAge": null,
     "schedule": ["at any time"],
     "prCreation": "immediate"
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Update the Node.js runtime in .node-version and the frontend Docker image together so they stay in sync",
+      "matchDepNames": ["node"],
+      "matchDatasources": ["docker", "node-version"],
+      "groupName": "Node.js"
+    }
+  ]
 }
