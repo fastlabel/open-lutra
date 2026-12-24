@@ -29,6 +29,7 @@ output/
 node_modules/
 frontend/dist/
 frontend/coverage/
+frontend/*.tsbuildinfo
 frontend/src/routeTree.gen.ts
 frontend/.pnpm-store/
 
