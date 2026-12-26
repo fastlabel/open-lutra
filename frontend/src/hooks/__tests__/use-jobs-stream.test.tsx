@@ -3,8 +3,10 @@ import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getGetRecordingsQueryKey } from "@/api/generated/recordings/recordings";
+import { getGetRecordingsResponseMock } from "@/api/generated/recordings/recordings.msw";
 import type { JobSchema } from "@/api/generated/schemas";
 import { getGetValidationQueryKey } from "@/api/generated/validation/validation";
+import { getGetValidationResponseMock } from "@/api/generated/validation/validation.msw";
 import { useJobsStream, useUploadJob } from "../use-jobs-stream";
 
 // A minimal EventSource stand-in: capture listeners and let tests dispatch
@@ -92,8 +94,16 @@ describe("useJobsStream", () => {
     });
 
     // Seed caches so we can observe their dataUpdatedAt change after invalidation.
-    client.setQueryData(getGetValidationQueryKey({ path: "rec_001" }), { stub: true });
-    client.setQueryData(getGetRecordingsQueryKey(), { stub: true });
+    client.setQueryData(getGetValidationQueryKey({ path: "rec_001" }), {
+      data: getGetValidationResponseMock(),
+      status: 200,
+      headers: new Headers(),
+    });
+    client.setQueryData(getGetRecordingsQueryKey(), {
+      data: getGetRecordingsResponseMock(),
+      status: 200,
+      headers: new Headers(),
+    });
     const invalidate = vi.spyOn(client, "invalidateQueries");
 
     act(() => {
