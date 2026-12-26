@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { TagRow } from "../bulk-tags";
 import { BulkTagPicker } from "../ui/bulk-tag-picker";
@@ -11,17 +11,16 @@ const ROWS: TagRow[] = [
   { tag: "reviewed", count: 0, presence: "none", check: "checked" },
 ];
 
-/** Renders the picker with the draft held in state, as the dialog does. */
+/** Holds the draft in state, as the dialog does. */
+function Harness(props: Pick<ComponentProps<typeof BulkTagPicker>, "rows" | "onToggle" | "onAdd">) {
+  const [draft, setDraft] = useState("");
+  return <BulkTagPicker {...props} total={3} draft={draft} onDraftChange={setDraft} />;
+}
+
 function renderPicker(rows: TagRow[] = ROWS) {
   const onToggle = vi.fn();
   const onAdd = vi.fn();
-  function Harness() {
-    const [draft, setDraft] = useState("");
-    return (
-      <BulkTagPicker rows={rows} total={3} draft={draft} onDraftChange={setDraft} onToggle={onToggle} onAdd={onAdd} />
-    );
-  }
-  render(<Harness />);
+  render(<Harness rows={rows} onToggle={onToggle} onAdd={onAdd} />);
   return { onToggle, onAdd };
 }
 
