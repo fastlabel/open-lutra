@@ -17,7 +17,7 @@
     "generate:api": "orval"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.100.14",
+    "@tanstack/react-query": "5.108.7",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-virtual": "3.14.34",
     "class-variance-authority": "^0.7.1",
@@ -36,7 +36,7 @@
     "@biomejs/biome": "^2.4.16",
     "@faker-js/faker": "^10.4.0",
     "@tailwindcss/vite": "^4.3.0",
-    "@tanstack/react-query-devtools": "5.100.14",
+    "@tanstack/react-query-devtools": "5.108.7",
     "@tanstack/router-vite-plugin": "1.167.51",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
