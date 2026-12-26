@@ -93,6 +93,7 @@ vi.mock("@/stores/toast-store", () => ({
 }));
 
 import { getGetConfigQueryKey } from "@/api/generated/config/config";
+import { getGetConfigResponseMock } from "@/api/generated/config/config.msw";
 import { useSettingsStore } from "@/features/settings";
 import { queryClient } from "@/lib/query-client";
 import { startRecordingMutation, stopRecordingMutation } from "../mutations";
@@ -179,11 +180,13 @@ describe("startRecordingMutation", () => {
     // The store still holds a value for `stale_field` (e.g. left over after switching
     // RECORDING_CONFIG); only fields present in the active config should be sent.
     queryClient.setQueryData(getGetConfigQueryKey(), {
-      data: {
+      data: getGetConfigResponseMock({
         metadata_fields: [
           { key: "operator_id", label: "Operator ID", type: "number", pattern: null, placeholder: null, options: [] },
         ],
-      },
+      }),
+      status: 200,
+      headers: new Headers(),
     });
     vi.mocked(useSettingsStore.getState).mockReturnValueOnce({
       taskName: "test-task",
