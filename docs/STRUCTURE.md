@@ -91,7 +91,7 @@ frontend/src/
 │   ├── upload/            # Upload buttons + row badge
 │   └── lerobot-export/    # LeRobot export dialog + bulk-export button
 ├── components/
-│   ├── layout/            # Header, StatusBar (dev mode only), job pill, logo mark
+│   ├── layout/            # Header, StatusBar (dev mode only), job pill
 │   └── ui/                # shadcn/ui primitives
 ├── hooks/                 # Shared hooks (use-api, SSE streams, upload status)
 ├── lib/                   # Shared utilities (format, topic-sort, query client/keys, ...)
@@ -117,7 +117,6 @@ is tested by `backend/tests/features/<x>/test_<y>.py`. Shared fixtures live in a
 frontend/src/
 ├── __mocks__/zustand.ts                          # Zustand auto-reset mock
 ├── test/setup.ts                                 # MSW server startup / reset
-├── test/test-utils.tsx                           # render with QueryClientProvider
 ├── mocks/server.ts                               # MSW server (orval-generated handlers)
 ├── lib/__tests__/*.test.ts                       # Unit tests for utilities
 ├── hooks/__tests__/*.test.tsx                    # Unit tests for hooks
