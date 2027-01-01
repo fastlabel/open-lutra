@@ -23,7 +23,7 @@
 | Docker | 20.10+ | Container runtime |
 | Docker Compose | 2.0+ | Multi-container management |
 | Node.js | 22.x | Frontend development (local lint/type-check) |
-| pnpm | 11.x | Frontend package manager (also available via Node.js Corepack) |
+| pnpm | 12.x | Frontend package manager (also available via Node.js Corepack) |
 | Python | 3.10 / 3.12 | Backend development (local lint); uv installs the pinned version automatically |
 | uv | latest | Python package manager |
 
