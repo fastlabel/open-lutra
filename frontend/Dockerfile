@@ -12,8 +12,9 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # `corepack install` resolves the version from package.json's `packageManager`
 # field, so the pnpm version is not duplicated here. This caches the pnpm
-# binary inside the image; without it corepack downloads pnpm from
-# registry.npmjs.org on every container start.
+# package inside the image; pnpm downloads its native binary into the same cache
+# on first run, which is the `pnpm install` below. Without both, every container
+# start would download pnpm from registry.npmjs.org.
 RUN corepack enable && corepack install
 
 # Pin the store location. pnpm otherwise derives it from $HOME and falls back to
