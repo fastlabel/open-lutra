@@ -4,7 +4,7 @@
 # internet access: pnpm itself and every dependency are baked in at build time,
 # so starting a container never reaches out to the network.
 
-FROM node:22.24.0-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 
 WORKDIR /app
 
